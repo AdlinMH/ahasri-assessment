@@ -11,30 +11,34 @@ export default function Dashboard() {
   return (
     <Tabs defaultValue="overview" className="space-y-4">
       <div className="flex items-center justify-between space-y-2">
-        <div className="flex items-center space-x-5">
-          {/* Page Title */}
-          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+        {/* page title */}
+        <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
 
-          {/* Tab List */}
+        {/* page actions */}
+        <div className="flex items-center space-x-5">
+          {/* tab list */}
           <TabsList>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="source">Source</TabsTrigger>
           </TabsList>
+
+          {/* filter source - date range picker */}
+          <div className="flex items-center space-x-2">
+            <CalendarDateRangePicker />
+            <Button className="!h-9">
+              <DownloadIcon className="mr-2 h-4 w-4" /> Export
+            </Button>
+          </div>
         </div>
 
-        {/* Filter Source - Date Range Picker */}
-        <div className="flex items-center space-x-2">
-          <CalendarDateRangePicker />
-          <Button className="!h-9">
-            <DownloadIcon className="mr-2 h-4 w-4" /> Export
-          </Button>
-        </div>
       </div>
 
-      {/* Tab Contents */}
+      {/* tab contents - overview */}
       <TabsContent value="overview" className="space-y-4">
         <Overview />
       </TabsContent>
+
+      {/* tab contents - source */}
       <TabsContent value="source" className="space-y-4">
         <Source />
       </TabsContent>
