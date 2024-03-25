@@ -1,7 +1,43 @@
+import { DownloadIcon } from "@radix-ui/react-icons"
+
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CalendarDateRangePicker } from "@/components/date-range-picker"
+import { Button } from "@/components/ui/button"
+
+import Overview from "./components/tab-overview"
+import Source from "./components/tab-source"
+
 export default function Dashboard() {
   return (
-    <div className="flex items-center justify-between space-y-2">
-      <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
-    </div>
+    <Tabs defaultValue="overview" className="space-y-4">
+      <div className="flex items-center justify-between space-y-2">
+        <div className="flex items-center space-x-5">
+          {/* Page Title */}
+          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+
+          {/* Tab List */}
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="source">Source</TabsTrigger>
+          </TabsList>
+        </div>
+
+        {/* Filter Source - Date Range Picker */}
+        <div className="flex items-center space-x-2">
+          <CalendarDateRangePicker />
+          <Button className="!h-9">
+            <DownloadIcon className="mr-2 h-4 w-4" /> Export
+          </Button>
+        </div>
+      </div>
+
+      {/* Tab Contents */}
+      <TabsContent value="overview" className="space-y-4">
+        <Overview />
+      </TabsContent>
+      <TabsContent value="source" className="space-y-4">
+        <Source />
+      </TabsContent>
+    </Tabs>
   )
 }
