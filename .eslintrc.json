@@ -1,0 +1,32 @@
+{
+  "extends": "next/core-web-vitals",
+
+  "rules": {
+    "array-callback-return": "off",
+    "arrow-parens": ["error", "always"],
+    "camelcase": "off",
+    "default-param-last" : "off",
+    "dot-notation": "off",
+    "global-require": "off",
+    "linebreak-style": "off",
+    "max-len": "off",
+    "no-console": ["warn", { "allow": ["warn"] }],
+    "no-param-reassign":"off",
+    "no-trailing-spaces": ["warn"],
+    "no-use-before-define": "warn",
+    "no-underscore-dangle": "off",
+    "no-undef": "error",
+    "no-unused-vars": "off",
+    "operator-linebreak": "off",
+    "quotes": [
+        "error",
+        "double",
+        {
+            "avoidEscape": true,
+            "allowTemplateLiterals": false
+        }
+    ],
+    "react/jsx-indent": ["warn", 2],
+    "semi": ["error", "never"]
+  }
+}
