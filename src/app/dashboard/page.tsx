@@ -1,13 +1,28 @@
+"use client"
+
+import { useEffect } from "react"
+
 import { DownloadIcon } from "@radix-ui/react-icons"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CalendarDateRangePicker } from "@/components/date-range-picker"
+import { useGetSourceListQuery } from "@/api/source-list"
 import { Button } from "@/components/ui/button"
 
 import Overview from "./components/tab-overview"
 import Source from "./components/tab-source"
 
 export default function Dashboard() {
+  const {
+    data: {
+      data,
+      success,
+      msg,
+    },
+    isPending,
+    isFetching,
+  } = useGetSourceListQuery({ limit: 10, offset: 0 })
+
   return (
     <Tabs defaultValue="overview" className="space-y-4">
       <div className="flex items-center justify-between space-y-2">
