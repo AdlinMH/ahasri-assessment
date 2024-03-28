@@ -5,7 +5,7 @@ import Spreadsheet, { CellBase, Matrix } from "react-spreadsheet"
 import { DownloadIcon } from "@radix-ui/react-icons"
 
 import { Button } from "@/components/ui/button"
-import { Source, useGetSourceListQuery } from "@/api/source-list"
+import { Source, useGetSourceListQuery } from "@/endpoints/source-list"
 
 interface ISourceSpreadsheetData {
   [key: string]: any

@@ -2,7 +2,6 @@
 
 // Source Req and Res
 export type GET_SourceListReq = {}
-
 export type GET_SourceListRes = Source[]
 
 
