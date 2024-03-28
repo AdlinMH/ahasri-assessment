@@ -24,7 +24,7 @@ export type ApiResponse<T = any, TValidation = any> = {
   success: boolean
   error: Record<string, any> | string | null
   msg?: string
-  data?: T
+  data?: T | null
   pagination?: {
     offset?: number
     limit?: number
@@ -42,3 +42,7 @@ export type AxiosCancelToken = {
 }
 
 export type CallbackResult<T = any> = ApiResponse<T>
+
+export type NextResponseSuccessBody<T> = { data: ApiResponse<T>["data"], statusCode?: 200 | 201 }
+
+export type NextResponseErrorBody = { error: any, msg: string, statusCode: AxiosResponse["status"] }

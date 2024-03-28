@@ -1,18 +1,8 @@
-import { NextResponse } from "next/server"
+import { NextResponseSuccess } from "@/lib/api-custom"
 
-import { ApiResponse } from "@/lib/api-custom"
-import { GET_SourceListRes } from "@/api/source-list"
+const xlsxParser = require("simple-excel-to-json-noprototype")
 
-var xlsxParser = require("simple-excel-to-json-noprototype")
-
-export async function GET(req: Request) {
+export async function GET(_req: Request) {
   const doc = xlsxParser.parseXls2Json("public/data-sources/spreadsheet-1.xlsx")
-  const data: ApiResponse<GET_SourceListRes> = {
-    "success": true,
-    "error": "string",
-    "msg": "string",
-    "data": doc[0], // the data of the first sheet
-  }
-
-  return NextResponse.json(data)
+  return NextResponseSuccess({ data: doc[0] })
 }

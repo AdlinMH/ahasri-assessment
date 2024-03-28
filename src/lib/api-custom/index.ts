@@ -1,6 +1,7 @@
+import { NextResponse } from "next/server"
 import { AxiosResponse, AxiosError } from "axios"
 
-import { ApiRequest, ApiResponse } from "./_types"
+import { ApiRequest, ApiResponse, NextResponseErrorBody, NextResponseSuccessBody } from "./_types"
 import { getCustomAxios } from "../axios"
 
 // Exporting...
@@ -8,7 +9,7 @@ export * from "./_types"
 
 export const serverSideApi = getCustomAxios("api/")
 
-export const callEndpoint = async <Req, Res, ResValidation = any>({
+export async function callEndpoint<Req, Res, ResValidation = any>({
   baseApi = serverSideApi,
   url,
   method,
@@ -18,7 +19,7 @@ export const callEndpoint = async <Req, Res, ResValidation = any>({
   headers,
   signal,
   callback,
-}: ApiRequest<Req, Res>) => {
+}: ApiRequest<Req, Res>) {
   return baseApi<ApiResponse<Res, ResValidation>>(
     url,
     {
@@ -61,4 +62,24 @@ export const callEndpoint = async <Req, Res, ResValidation = any>({
         return errorData
       }
     })
+}
+
+export async function NextResponseSuccess<T = any>({ data = null, statusCode = 200 }: NextResponseSuccessBody<T> ) {
+  const resp: ApiResponse<T> = {
+    success: true,
+    error: "",
+    msg: "",
+    data,
+  }
+  return NextResponse.json(resp, { status: statusCode })
+}
+
+export async function NextResponseError<T = any>({ error = null, msg = "Error occured.", statusCode = 500 }: NextResponseErrorBody ) {
+  const resp: ApiResponse<T> = {
+    success: false,
+    error,
+    msg,
+    data: null,
+  }
+  return NextResponse.json(resp, { status: statusCode })
 }
