@@ -3,27 +3,16 @@ import { NextResponse } from "next/server"
 import { ApiResponse } from "@/lib/api-custom"
 import { GET_SourceListRes } from "@/api/source-list"
 
-import { dummyItem } from "../dummy-data"
+var xlsxParser = require("simple-excel-to-json-noprototype")
 
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url)
-  const offset = searchParams.get("offset") || undefined
-  const limit = searchParams.get("limit")
-  const promise = new Promise((resolve) => {
-    const data: ApiResponse<GET_SourceListRes> = {
-      "success": true,
-      "error": "string",
-      "msg": "string",
-      "data": dummyItem,
-      "pagination": {
-        "offset": Number(offset),
-        "limit": Number(limit)
-      }
-    }
-    setTimeout(() => { resolve(data) }, 1000)
-  })
+  const doc = xlsxParser.parseXls2Json("public/data-sources/spreadsheet-1.xlsx")
+  const data: ApiResponse<GET_SourceListRes> = {
+    "success": true,
+    "error": "string",
+    "msg": "string",
+    "data": doc[0], // the data of the first sheet
+  }
 
-  const res = await promise
-
-  return NextResponse.json(res)
+  return NextResponse.json(data)
 }

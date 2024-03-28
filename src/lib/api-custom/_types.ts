@@ -24,7 +24,7 @@ export type ApiResponse<T = any, TValidation = any> = {
   success: boolean
   error: Record<string, any> | string | null
   msg?: string
-  data?: T | null
+  data?: T
   pagination?: {
     offset?: number
     limit?: number
