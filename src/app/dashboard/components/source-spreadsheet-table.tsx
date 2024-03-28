@@ -6,6 +6,8 @@ import { DownloadIcon } from "@radix-ui/react-icons"
 
 import { Button } from "@/components/ui/button"
 import { Source, useGetSourceListQuery } from "@/endpoints/source-list"
+import useCustomQueryParams from "@/hooks/use-custom-query-params"
+import { convertToCapitalCase } from "@/lib/utils"
 
 interface ISourceSpreadsheetData {
   [key: string]: any
@@ -20,18 +22,20 @@ interface ISourceSpreadsheet {
 export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideModal: () => void }) {
   const [spreadsheetData, setSpreadsheetData] = useState<ISourceSpreadsheet>({ json: [], data: [], columnLables: [] })
 
+  const { periodQuery, dateFromQuery, dateToQuery } = useCustomQueryParams()
+
   const {
     data: { data, /* success, msg, */ },
     isPending,
     isFetching,
-  } = useGetSourceListQuery()
+  } = useGetSourceListQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
 
   const getSpreadsheetData = useCallback((sourceData: Source[] | undefined) => {
-    if (sourceData) {
+    if (sourceData?.length) {
       return ({
         json: sourceData,
         data: sourceData.map((x) => Object.values(x).map((y, i) => ({ value: y, readOnly: true, className: "!text-black" }))),
-        columnLables: Object.keys(sourceData?.[0]).map((x) => x.replace(/_/g, " "))
+        columnLables: Object.keys(sourceData?.[0]).map((x) => convertToCapitalCase(x.replace(/_/g, " ")))
       })
     } else {
       return {
@@ -43,8 +47,8 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
   }, [])
 
   useEffect(() => {
-    if (data) {
-      const result = getSpreadsheetData(data)
+    if (data?.rows.length) {
+      const result = getSpreadsheetData(data.rows)
       setSpreadsheetData(result)
     }
   }, [data, getSpreadsheetData])
@@ -52,7 +56,7 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
   return (
     <>
       <div className="flex flex-col w-full max-h-[400px] overflow-auto space-y-4">
-        {!!data && (
+        {!!data?.rows?.length && (
           <Spreadsheet
             data={spreadsheetData?.data}
             columnLabels={spreadsheetData?.columnLables}
@@ -64,7 +68,7 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
             <div className="text-xl">Loading...</div>
           </div>
         ) : (
-          !data && (
+          !data?.rows?.length && (
             <div className="flex flex-col items-center justify-center">
               <div className="text-xl">No source available</div>
             </div>
@@ -72,7 +76,7 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
         )}
       </div>
 
-      {!!data && (
+      {!!data?.rows?.length && (
         <div className="flex space-x-4">
           <Button className="!h-9 ml-auto">
             <DownloadIcon className="mr-2 h-4 w-4" /> Export

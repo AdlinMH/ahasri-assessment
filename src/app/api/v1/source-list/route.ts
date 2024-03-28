@@ -1,8 +1,10 @@
 import { NextRequest } from "next/server"
 
 import { NextResponseSuccess } from "@/lib/api-custom"
-import { Source } from "@/endpoints/source-list/_types"
+import { getXlsxSource } from "@/lib/get-xlsx-source"
+import { PeriodQueryParams } from "@/lib/shared-types"
 
+const readXlsxFile = require("read-excel-file/node")
 
 const schema = {
   "Purchase Order Number": {
@@ -39,9 +41,12 @@ const schema = {
   }
 }
 
-const readXlsxFile = require("read-excel-file/node")
+export async function GET(request: NextRequest) {
+  const period = request.nextUrl.searchParams.get("period") as PeriodQueryParams
+  const dateFrom = request.nextUrl.searchParams.get("date-from")
+  const dateTo = request.nextUrl.searchParams.get("date-to")
+  // const { rows, errors: _ }: { rows: Source[], errors: any } = await readXlsxFile("public/data-sources/spreadsheet-1.xlsx", { schema, sheet: "Data" })
+  const data = await getXlsxSource({ period, dateFrom, dateTo })
 
-export async function GET(req: NextRequest) {
-  const { rows, errors: _ }: { rows: Source[], errors: any } = await readXlsxFile("public/data-sources/spreadsheet-1.xlsx", { schema, sheet: "Data" })
-  return NextResponseSuccess({ data: rows })
+  return NextResponseSuccess({ data })
 }

@@ -10,11 +10,15 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Calendar } from "@/components/ui/calendar"
 import { Button } from "@/components/ui/button"
 
-export function CalendarDateRangePicker({ className }: React.HTMLAttributes<HTMLDivElement>) {
+export function CalendarDateRangePicker({ className, onRangeChange }: React.HTMLAttributes<HTMLDivElement> & { onRangeChange: (date: DateRange | undefined) => void }) {
   const [date, setDate] = React.useState<DateRange | undefined>({
     from: startOfMonth(new Date()),
     to: endOfMonth(new Date()),
   })
+
+  React.useEffect(() => {
+    onRangeChange(date)
+  }, [date, onRangeChange])
 
   return (
     <div className={cn("grid gap-2", className)}>

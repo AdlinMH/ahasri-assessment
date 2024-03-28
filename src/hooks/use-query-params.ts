@@ -1,13 +1,6 @@
-"use client"
-
-import React, { useCallback, useMemo } from "react"
-import { addMonths, format, startOfMonth } from "date-fns"
+import { useCallback } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { CalendarDateRangePicker } from "@/components/date-range-picker"
-
-export type FilterByPeriodType = "this-month" | "this-year" | "custom-date"
+import { camelToKebabCase } from "@/lib/utils"
 
 export default function useQueryParams() {
   const router = useRouter()
@@ -21,9 +14,9 @@ export default function useQueryParams() {
     // now you got a read/write object
     Object.entries(queries).map(([key, value]) => {
       if (!value) {
-        currentQueries.delete(key)
+        currentQueries.delete(camelToKebabCase(key))
       } else {
-        currentQueries.set(key, value.trim())
+        currentQueries.set(camelToKebabCase(key), value.trim())
       }
     })
 
@@ -35,14 +28,7 @@ export default function useQueryParams() {
     router.push(`${pathname}${query}`)
   }, [pathname, router, searchParams])
 
-
-  const periodQuery = useMemo(() => {
-    const period = searchParams.get("period")
-    return ["this-month", "this-year", "custom-date"].includes(period || "") ? period : ""
-  }, [searchParams])
-
   return {
     appendQueries,
-    periodQuery,
   }
 }
