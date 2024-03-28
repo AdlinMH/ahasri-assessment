@@ -1,16 +1,24 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import Spreadsheet from "react-spreadsheet"
-
-import { Source, useGetSourceListQuery } from "@/api/source-list"
-
-import { ISouceUploadedSpreadsheet, ISourceUploadedSpreadsheetData } from "./_types"
-import { Button } from "@/components/ui/button"
+import Spreadsheet, { CellBase, Matrix } from "react-spreadsheet"
 import { DownloadIcon } from "@radix-ui/react-icons"
 
-export default function DashboardSourceTable({ hideModal }: { hideModal: () => void }) {
-  const [spreadsheetData, setSpreadsheetData] = useState<ISouceUploadedSpreadsheet>({ json: [], data: [], columnLables: [] })
+import { Button } from "@/components/ui/button"
+import { Source, useGetSourceListQuery } from "@/api/source-list"
+
+interface ISourceSpreadsheetData {
+  [key: string]: any
+}
+
+interface ISourceSpreadsheet {
+  json: ISourceSpreadsheetData[],
+  data: Matrix<CellBase<any>>,
+  columnLables: string[] | undefined,
+}
+
+export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideModal: () => void }) {
+  const [spreadsheetData, setSpreadsheetData] = useState<ISourceSpreadsheet>({ json: [], data: [], columnLables: [] })
 
   const {
     data: { data, /* success, msg, */ },
