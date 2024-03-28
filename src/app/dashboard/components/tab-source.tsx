@@ -20,8 +20,8 @@ export default function DashboardTabOverview() {
     if (sourceData) {
       return ({
         json: sourceData,
-        data: sourceData.map((x) => Object.values(x).map((y) => ({ value: y, readOnly: true, className: "!text-black" }))),
-        columnLables: Object.keys(sourceData?.[0])
+        data: sourceData.map((x) => Object.values(x).map((y, i) => ({ value: y, readOnly: true, className: "!text-black" }))),
+        columnLables: Object.keys(sourceData?.[0]).map((x) => x.replace("_", " "))
       })
     } else {
       return {
@@ -40,7 +40,11 @@ export default function DashboardTabOverview() {
   }, [data, getSpreadsheetData])
 
   return (
-    <div className="">
+    <div className="w-full overflow-auto">
+      <span className="inline-block font-sm mb-5 text-slate-500">
+        Below is the source data used in the dashboard.
+      </span>
+
       {!!data && (
         <Spreadsheet
           data={spreadsheetData?.data}

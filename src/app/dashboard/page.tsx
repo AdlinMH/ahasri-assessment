@@ -1,11 +1,11 @@
-import { DownloadIcon } from "@radix-ui/react-icons"
+import React, { Suspense } from "react"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CalendarDateRangePicker } from "@/components/date-range-picker"
-import { Button } from "@/components/ui/button"
 
 import Overview from "./components/tab-overview"
-import Source from "./components/tab-source"
+
+const Source = React.lazy(() => import("./components/tab-source"))
 
 export default function Dashboard() {
   return (
@@ -16,21 +16,17 @@ export default function Dashboard() {
 
         {/* page actions */}
         <div className="flex items-center space-x-5">
-          {/* tab list */}
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="source">Source</TabsTrigger>
-          </TabsList>
-
           {/* filter source - date range picker */}
           <div className="flex items-center space-x-2">
             <CalendarDateRangePicker />
-            <Button className="!h-9">
-              <DownloadIcon className="mr-2 h-4 w-4" /> Export
-            </Button>
           </div>
-        </div>
 
+          {/* tab list */}
+          <TabsList>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="source">View Source</TabsTrigger>
+          </TabsList>
+        </div>
       </div>
 
       {/* tab contents - overview */}
@@ -40,7 +36,9 @@ export default function Dashboard() {
 
       {/* tab contents - source */}
       <TabsContent value="source" className="space-y-4">
-        <Source />
+        <Suspense fallback={null}>
+          <Source />
+        </Suspense>
       </TabsContent>
     </Tabs>
   )
