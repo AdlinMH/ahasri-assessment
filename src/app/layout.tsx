@@ -2,7 +2,6 @@ import React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 
-import { Search } from "@/components/search"
 import { UserNav } from "@/components/user-nav"
 import { Providers as ReactQueryProvider } from "@/lib/react-query/providers"
 
@@ -26,12 +25,11 @@ export default function RootLayout({
         <div className="flex flex-col">
           <div className="border-b">
             <div className="flex h-16 items-center px-4">
-              <h1 className="text-base font-semibold tracking-tight">
+              <h1 className="text-xl font-semibold tracking-tight">
                 AHasri-Assessment
               </h1>
 
-              <div className="ml-auto flex items-center space-x-4">
-                <Search />
+              <div className="ml-auto">
                 <UserNav />
               </div>
             </div>
