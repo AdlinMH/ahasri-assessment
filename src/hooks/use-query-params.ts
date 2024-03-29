@@ -1,6 +1,6 @@
 import { useCallback } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { camelToKebabCase } from "@/lib/utils"
+import { camelToKebabCase } from "@/lib/utils-strings"
 
 export default function useQueryParams() {
   const router = useRouter()

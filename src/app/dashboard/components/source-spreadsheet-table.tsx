@@ -7,7 +7,7 @@ import { DownloadIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 import { Source, useGetSourcesQuery } from "@/endpoints/sources"
 import useCustomQueryParams from "@/hooks/use-custom-query-params"
-import { convertToCapitalCase } from "@/lib/utils"
+import { convertToCapitalCase } from "@/lib/utils-strings"
 
 interface ISourceSpreadsheetData {
   [key: string]: any
