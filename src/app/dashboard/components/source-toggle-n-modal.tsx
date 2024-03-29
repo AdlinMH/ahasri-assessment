@@ -22,7 +22,7 @@ export default function DashboardSourceToggleNModal() {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button onClick={() => setShowModal(true)} variant="secondary" className="!py-1" size="icon">
+            <Button id="view-source-table" type="button" onClick={() => setShowModal(true)} variant="secondary" className="!py-1" size="icon">
               <TableIcon />
             </Button>
           </TooltipTrigger>

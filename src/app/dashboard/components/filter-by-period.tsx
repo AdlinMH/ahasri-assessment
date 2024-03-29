@@ -12,7 +12,7 @@ export default function DashboardFilterByPeriod() {
   const { periodQuery } = useCustomQueryParams()
   const { appendQueries } = useQueryParams()
 
-  const tabDefaultValue = useMemo(() => ({ defaultValue: periodQuery || "this-month" }), [periodQuery])
+  const tabDefaultValue = useMemo(() => ({ defaultValue: periodQuery || "all" }), [periodQuery])
 
   const handleTabClick = (period: string) => {
     appendQueries({
@@ -37,6 +37,7 @@ export default function DashboardFilterByPeriod() {
 
       {/* tab list */}
       <TabsList>
+        <TabsTrigger value="all" onClick={() => handleTabClick("all")}>All</TabsTrigger>
         <TabsTrigger value="this-month" onClick={() => handleTabClick("this-month")}>This Month</TabsTrigger>
         <TabsTrigger value="this-year" onClick={() => handleTabClick("this-year")}>This Year</TabsTrigger>
         <TabsTrigger value="custom-date" onClick={() => handleTabClick("custom-date")}>Custom Date</TabsTrigger>

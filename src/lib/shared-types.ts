@@ -6,4 +6,4 @@ export interface SourceFilterBy {
   dateTo?: string | null
 }
 
-export type PeriodQueryParams = "this-month" | "this-year" | "custom-date" | ""
+export type PeriodQueryParams = "all" | "this-month" | "this-year" | "custom-date" | ""
