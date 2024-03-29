@@ -13,11 +13,11 @@ interface InvoiceCardProps {
 }
 
 function InvoiceCard({ title, icon, amount, count, type }: InvoiceCardProps) {
-  const textColorClassName = type === "total" ? "" : type === "paid" ? "text-green-600" : "text-red-600"
+  const textColorClassName = type === "total" ? "text-gray-700" : type === "paid" ? "text-green-600" : "text-red-600"
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className={`text-sm font-medium ${textColorClassName}`}>{title}</CardTitle>
+        <CardTitle className={`text-normal font-medium ${textColorClassName}`}>{title}</CardTitle>
         {icon}
       </CardHeader>
       <CardContent>
@@ -46,7 +46,7 @@ export default function DashboardCardtron({ data }: DashboardCardtronProps) {
     <>
       <InvoiceCard
         title="Total Invoice"
-        icon={<Receipt size={16} className="text-gray-500" />}
+        icon={<Receipt size={20} className="text-gray-500" />}
         amount={total_invoice_amt}
         count={total_invoice_count}
         type="total"
@@ -54,7 +54,7 @@ export default function DashboardCardtron({ data }: DashboardCardtronProps) {
 
       <InvoiceCard
         title="Paid Invoice"
-        icon={<HandCoins size={16} className="text-gray-500" />}
+        icon={<HandCoins size={20} className="text-gray-500" />}
         amount={paid_invoice_amt}
         count={paid_invoice_count}
         type="paid"
@@ -62,7 +62,7 @@ export default function DashboardCardtron({ data }: DashboardCardtronProps) {
 
       <InvoiceCard
         title="Unpaid Invoice"
-        icon={<HandHelping size={16} className="text-gray-500" />}
+        icon={<HandHelping size={20} className="text-gray-500" />}
         amount={unpaid_invoice_amt}
         count={unpaid_invoice_count}
         type="unpaid"

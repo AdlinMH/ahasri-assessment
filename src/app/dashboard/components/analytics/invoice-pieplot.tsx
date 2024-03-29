@@ -7,17 +7,17 @@ import { GET_AnalyticInvoiceRes } from "@/endpoints/analytic-invoice"
 import { Card, CardContent } from "@/components/ui/card"
 import { TPiePlot } from "@/lib/shared-types"
 
-interface DashboardPlotInvoicePieProps {
+interface DashboardInvoicePiePlotProps {
   data: GET_AnalyticInvoiceRes | null | undefined;
 }
 
-export default function DashboardInvoicePiePlot({ data }: DashboardPlotInvoicePieProps) {
+export default function DashboardInvoicePiePlot({ data }: DashboardInvoicePiePlotProps) {
   const initPiePlot = useCallback(() => {
     // Step 1
     const svg = d3.select("#dashboard-plot-invoice-pie")
     const width = +svg.attr("width")
     const height = +svg.attr("height")
-    const radius = Math.min(width, height) / 2
+    const radius = Math.min(width, height) / 2.2
 
     // Step 2: Remove existing content
     svg.selectAll("*").remove()
@@ -28,7 +28,7 @@ export default function DashboardInvoicePiePlot({ data }: DashboardPlotInvoicePi
     const { plot_pie: rows } = (data || {})
 
     // Step 4: Color scale
-    const color = d3.scaleOrdinal(["rgb(34 197 94)", "rgb(239 68 68)"])
+    const color = d3.scaleOrdinal(["rgb(74 222 128)", "rgb(239 68 68)"])
 
     // Step 5: Pie layout
     const pie = d3.pie<TPiePlot>().value((d) => d.value)
