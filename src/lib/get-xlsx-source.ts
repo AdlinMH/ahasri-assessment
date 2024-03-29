@@ -1,6 +1,6 @@
 import { startOfMonth, endOfMonth, startOfYear, endOfYear, parse } from "date-fns"
 
-import { Source } from "@/endpoints/source-list/_types"
+import { Source } from "@/endpoints/sources/_types"
 
 import { SourceFilterBy } from "./shared-types"
 import { dateFnsFormatStr } from "./shared-constants"
