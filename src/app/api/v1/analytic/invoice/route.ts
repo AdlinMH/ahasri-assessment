@@ -1,0 +1,35 @@
+import { NextRequest } from "next/server"
+
+import { NextResponseSuccess } from "@/lib/api-custom"
+import { getXlsxSource } from "@/lib/get-xlsx-source"
+import { PeriodQueryParams } from "@/lib/shared-types"
+import { GET_AnalyticInvoiceRes } from "@/endpoints/analytic-invoice"
+
+export async function GET(request: NextRequest) {
+  const period = request.nextUrl.searchParams.get("period") as PeriodQueryParams
+  const dateFrom = request.nextUrl.searchParams.get("date-from")
+  const dateTo = request.nextUrl.searchParams.get("date-to")
+
+  const data = await getXlsxSource({ period: period as PeriodQueryParams, dateFrom, dateTo })
+
+  const total_invoice_count = data?.rows?.length || 0
+  const total_invoice_amt = data?.rows?.reduce((acc, r) => acc + r.invoice_amount, 0) || 0
+
+  const paid_invoice = data?.rows?.filter((r) => !!r.payment_amount) || []
+  const paid_invoice_count = paid_invoice.length
+  const paid_invoice_amt = paid_invoice.reduce((acc, r) => acc + r.payment_amount, 0)
+
+  const unpaid_invoice_count = total_invoice_count - paid_invoice_count
+  const unpaid_invoice_amt = total_invoice_amt - paid_invoice_count
+
+  return NextResponseSuccess<GET_AnalyticInvoiceRes>({
+    data: {
+      paid_invoice_count,
+      paid_invoice_amt,
+      unpaid_invoice_count,
+      unpaid_invoice_amt,
+      total_invoice_count,
+      total_invoice_amt
+    }
+  })
+}
