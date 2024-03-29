@@ -5,6 +5,7 @@ import useCustomQueryParams from "@/hooks/use-custom-query-params"
 
 import DashboardCardtron from "./cardtron"
 import DashboardInvoicePiePlot from "./invoice-pieplot"
+import DashboardInvoiceStackBarPlot from "./invoice-stackbarplot"
 
 export default function DashboardAnalytics() {
   const { periodQuery, dateFromQuery, dateToQuery } = useCustomQueryParams()
@@ -22,9 +23,12 @@ export default function DashboardAnalytics() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-4">
+        <DashboardInvoiceStackBarPlot data={data} />
+
         <div className="lg:col-span-2">
           <DashboardInvoicePiePlot data={data} />
         </div>
+
       </div>
     </div>
   )

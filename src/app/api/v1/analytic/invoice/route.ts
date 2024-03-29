@@ -27,6 +27,10 @@ export async function GET(request: NextRequest) {
     {name: "Unpaid", value: unpaid_invoice_count},
   ]
 
+  const plot_stackbar = [
+    { group: "Invoice Amount", paid: paid_invoice_amt, unpaid: unpaid_invoice_amt },
+  ]
+
   return NextResponseSuccess<GET_AnalyticInvoiceRes>({
     data: {
       paid_invoice_count,
@@ -36,6 +40,7 @@ export async function GET(request: NextRequest) {
       total_invoice_count,
       total_invoice_amt,
       plot_pie,
+      plot_stackbar,
     }
   })
 }

@@ -1,6 +1,6 @@
 /* eslint-disable no-use-before-define */
 
-import { PeriodQueryParams, TPiePlot } from "@/lib/shared-types"
+import { PeriodQueryParams, TPiePlot, TStackBarPlot } from "@/lib/shared-types"
 
 // Source Req and Res
 export type GET_AnalyticInvoiceReq = {
@@ -16,6 +16,7 @@ export type GET_AnalyticInvoiceRes = {
   total_invoice_count: number | undefined
   total_invoice_amt: number | undefined
   plot_pie: TPiePlot[]
+  plot_stackbar: TStackBarPlot[]
 }
 
 
