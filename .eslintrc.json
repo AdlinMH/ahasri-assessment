@@ -1,6 +1,16 @@
 {
-  "extends": "next/core-web-vitals",
-
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
+  "extends": [
+    "next/core-web-vitals",
+    "plugin:react/recommended",
+    "plugin:@next/next/recommended",
+    "eslint:recommended",
+    "next"
+  ],
   "rules": {
     "array-callback-return": "off",
     "arrow-parens": ["error", "always"],
@@ -28,5 +38,49 @@
     ],
     "react/jsx-indent": ["warn", 2],
     "semi": ["error", "never"]
-  }
+  },
+  "globals": {
+      "React": "writable",
+      "google": true,
+      "mount": true,
+      "mountWithRouter": true,
+      "shallow": true,
+      "shallowWithRouter": true,
+      "context": true,
+      "expect": true,
+      "jsdom": true,
+      "JSX": true,
+      "NodeJS": true
+  },
+  "env": {
+      "es6": true,
+      "node": true,
+      "browser": true,
+      "jest": true,
+      "es2021": true
+  },
+  "overrides": [
+    {
+      "files": [
+        ".eslintrc.json",
+        "*.config.js"
+      ],
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "env": {
+        "node": true
+      }
+    }
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "plugins": [
+    "react"
+  ]
 }
