@@ -3,7 +3,7 @@
 import { useGetAnalyticInvoiceQuery } from "@/endpoints/analytic-invoice"
 import useCustomQueryParams from "@/hooks/use-custom-query-params"
 
-import DashboardCardtron from "./cardtron"
+import DashboardInvoiceCardtron from "./invoice-cardtron"
 import DashboardInvoicePiePlot from "./invoice-pieplot"
 import DashboardInvoiceStackBarPlot from "./invoice-stackbarplot"
 
@@ -19,7 +19,7 @@ export default function DashboardAnalytics() {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <DashboardCardtron data={data} />
+        <DashboardInvoiceCardtron data={data} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-4">
