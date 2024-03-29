@@ -1,6 +1,12 @@
 {
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  },
   "extends": [
     "next/core-web-vitals",
+    "plugin:react/recommended",
     "plugin:@next/next/recommended",
     "eslint:recommended",
     "next"
@@ -50,20 +56,31 @@
       "es6": true,
       "node": true,
       "browser": true,
-      "jest": true
+      "jest": true,
+      "es2021": true
   },
   "overrides": [
-      {
-          "files": [
-              ".eslintrc.json",
-              "*.config.js"
-          ],
-          "parserOptions": {
-              "sourceType": "script"
-          },
-          "env": {
-              "node": true
-          }
+    {
+      "files": [
+        ".eslintrc.json",
+        "*.config.js"
+      ],
+      "parserOptions": {
+        "sourceType": "script"
+      },
+      "env": {
+        "node": true
       }
+    }
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "plugins": [
+    "react"
   ]
 }
