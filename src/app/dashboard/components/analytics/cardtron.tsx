@@ -43,7 +43,7 @@ export default function DashboardCardtron({ data }: DashboardCardtronProps) {
   } = data || {}
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <>
       <InvoiceCard
         title="Total Invoice"
         icon={<Receipt size={16} className="text-gray-500" />}
@@ -67,6 +67,6 @@ export default function DashboardCardtron({ data }: DashboardCardtronProps) {
         count={unpaid_invoice_count}
         type="unpaid"
       />
-    </div>
+    </>
   )
 }

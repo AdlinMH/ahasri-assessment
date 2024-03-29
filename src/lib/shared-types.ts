@@ -7,3 +7,8 @@ export interface SourceFilterBy {
 }
 
 export type PeriodQueryParams = "all" | "this-month" | "this-year" | "custom-date" | ""
+
+export type TPiePlot = {
+  name: string
+  value: number
+}

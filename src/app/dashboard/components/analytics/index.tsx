@@ -4,19 +4,28 @@ import { useGetAnalyticInvoiceQuery } from "@/endpoints/analytic-invoice"
 import useCustomQueryParams from "@/hooks/use-custom-query-params"
 
 import DashboardCardtron from "./cardtron"
+import DashboardInvoicePiePlot from "./invoice-pieplot"
 
 export default function DashboardAnalytics() {
   const { periodQuery, dateFromQuery, dateToQuery } = useCustomQueryParams()
 
   const {
     data: { data, /* success, msg, */ },
-    isPending,
-    isFetching,
+    // isPending,
+    // isFetching,
   } = useGetAnalyticInvoiceQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
 
   return (
-    <div>
-      <DashboardCardtron data={data} />
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <DashboardCardtron data={data} />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-4">
+        <div className="lg:col-span-2">
+          <DashboardInvoicePiePlot data={data} />
+        </div>
+      </div>
     </div>
   )
 }
