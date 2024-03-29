@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
   const paid_invoice_amt = paid_invoice.reduce((acc, r) => acc + r.payment_amount, 0)
 
   const unpaid_invoice_count = total_invoice_count - paid_invoice_count
-  const unpaid_invoice_amt = total_invoice_amt - paid_invoice_count
+  const unpaid_invoice_amt = total_invoice_amt - paid_invoice_amt
 
   return NextResponseSuccess<GET_AnalyticInvoiceRes>({
     data: {
