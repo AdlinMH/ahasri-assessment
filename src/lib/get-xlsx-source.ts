@@ -68,7 +68,14 @@ export async function getXlsxSource(filterBy: SourceFilterBy) {
   }
 
   if (parsedDateFrom && parsedDateTo) {
-    const newRows = rows.filter((row) => (row.invoice_date >= parsedDateFrom && row.invoice_date <= parsedDateTo))
+    const newRows = rows.filter((row) => {
+      // Check if parsedDateFrom and parsedDateTo is not null before using it
+      if (parsedDateFrom !== null && parsedDateTo !== null ) {
+        return row.invoice_date >= parsedDateFrom && row.invoice_date <= parsedDateTo
+      }
+      // Return no filter if one or both parsedDate is null
+      return true
+    })
     return { rows: newRows, errors }
   }
 
