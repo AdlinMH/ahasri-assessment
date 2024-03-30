@@ -43,7 +43,7 @@ const schema = {
 const readXlsxFile = require("read-excel-file/node")
 
 export async function getXlsxSource(filterBy: SourceFilterBy) {
-  const filePath = "public/data-sources/spreadsheet-1.xlsx"
+  const filePath = process.cwd() + "/src/app/data-sources/spreadsheet-1.xlsx"
   const { rows, errors }: { rows: Source[], errors: any } = await readXlsxFile(filePath, { schema, sheet: "Data" })
 
   let parsedDateFrom: Date | null = null
