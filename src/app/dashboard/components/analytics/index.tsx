@@ -8,6 +8,8 @@ import DashboardInvoicePiePlot from "./invoice-pieplot"
 import DashboardInvoiceStackBarPlot from "./invoice-stackbarplot"
 import DashboardProjectCardtron from "./project-cardtron"
 import { useGetAnalyticProjectQuery } from "@/endpoints/analytic-project"
+import DashboardProjectBarPlot from "./project-barplot"
+import DashboardBudgetCodeBarPlot from "./budgetcode-barplot"
 
 export default function DashboardAnalytics() {
   const { periodQuery, dateFromQuery, dateToQuery } = useCustomQueryParams()
@@ -40,6 +42,14 @@ export default function DashboardAnalytics() {
 
       <div className="grid gap-4 lg:grid-rows-4">
         <DashboardProjectCardtron data={projectData} />
+      </div>
+
+      <div className="col-span-4">
+        <DashboardProjectBarPlot data={projectData} />
+      </div>
+
+      <div className="col-span-4">
+        <DashboardBudgetCodeBarPlot data={projectData} />
       </div>
     </div>
   )

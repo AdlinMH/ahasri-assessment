@@ -1,7 +1,6 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
-import * as d3 from "d3"
+import { useEffect } from "react"
 
 import { GET_AnalyticInvoiceRes } from "@/endpoints/analytic-invoice"
 import { Card, CardContent } from "@/components/ui/card"
@@ -13,13 +12,13 @@ interface DashboardStackBarPlotProps {
 
 export default function DashboardInvoiceStackBarPlot({ data }: DashboardStackBarPlotProps) {
   useEffect(() => {
-    initStackBarPlot("dashboard-invoice-stackbarplot", "my_dataviz", data?.plot_stackbar)
+    initStackBarPlot("dashboard-invoice-stackbarplot", "invoice-stackbarplot-wrapper", data?.plot_stackbar)
   }, [data])
 
   return (
     <Card>
       <CardContent className="p-4 flex items-center justify-center">
-        <div id="my_dataviz" className="relative">
+        <div id="invoice-stackbarplot-wrapper" className="relative">
           <svg id="dashboard-invoice-stackbarplot" width="300" height="400"></svg>
         </div>
       </CardContent>

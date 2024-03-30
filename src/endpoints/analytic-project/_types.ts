@@ -13,6 +13,8 @@ export type GET_AnalyticProjectRes = {
   total_project_count: number | undefined
   settled_budget_code_count: number | undefined
   total_budget_code_count: number | undefined
+  plot_project_bar: TStackBarPlot[] | undefined
+  plot_budgetcode_bar: TStackBarPlot[] | undefined
 }
 
 

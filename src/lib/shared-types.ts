@@ -13,6 +13,11 @@ export type TPiePlot = {
   value: number
 }
 
+export type TBarPlot = {
+  group: string | number
+  [key: string]: string | number
+}
+
 export type TStackBarPlot = {
   group: string | number
   [key: string]: string | number
