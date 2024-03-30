@@ -2,7 +2,7 @@ import { HandCoins, HandHelping, Receipt } from "lucide-react"
 
 import { GET_AnalyticInvoiceRes } from "@/endpoints/analytic-invoice/_types"
 
-import CardtronCard from "../cardtron-card"
+import InvoiceCardtronCard from "./invoice-cardtron-card"
 
 
 interface DashboardCardtronProps {
@@ -21,7 +21,7 @@ export default function DashboardInvoiceCardtron({ data }: DashboardCardtronProp
 
   return (
     <>
-      <CardtronCard
+      <InvoiceCardtronCard
         title="Total Invoice"
         icon={<Receipt size={20} className="text-gray-500" />}
         amount={total_invoice_amt}
@@ -29,7 +29,7 @@ export default function DashboardInvoiceCardtron({ data }: DashboardCardtronProp
         type="total"
       />
 
-      <CardtronCard
+      <InvoiceCardtronCard
         title="Paid Invoice"
         icon={<HandCoins size={20} className="text-gray-500" />}
         amount={paid_invoice_amt}
@@ -37,7 +37,7 @@ export default function DashboardInvoiceCardtron({ data }: DashboardCardtronProp
         type="paid"
       />
 
-      <CardtronCard
+      <InvoiceCardtronCard
         title="Unpaid Invoice"
         icon={<HandHelping size={20} className="text-gray-500" />}
         amount={unpaid_invoice_amt}
