@@ -11,6 +11,8 @@ export type GET_AnalyticProjectReq = {
 export type GET_AnalyticProjectRes = {
   settled_project_count: number | undefined
   total_project_count: number | undefined
+  settled_budget_code_count: number | undefined
+  total_budget_code_count: number | undefined
 }
 
 

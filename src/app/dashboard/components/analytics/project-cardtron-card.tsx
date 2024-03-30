@@ -11,9 +11,10 @@ interface InvoiceCardProps {
   settledCount: number | undefined
   totalCount: number | undefined
   className?: string
+  unit: string
 }
 
-export default function ProjectCardtronCard({ title, icon, settledCount, totalCount, className, svgId, svgComponent }: InvoiceCardProps) {
+export default function ProjectCardtronCard({ title, icon, settledCount, totalCount, className, svgId, svgComponent, unit }: InvoiceCardProps) {
   const data: TPiePlot[] | undefined = useMemo(() => {
     if (settledCount === undefined || totalCount === undefined) return undefined
     return [
@@ -37,7 +38,7 @@ export default function ProjectCardtronCard({ title, icon, settledCount, totalCo
         <div className="flex items-center justify-center space-x-2">
           <p className="flex flex-col items-center justify-center text-green-600"><span className="text-3xl font-semibold -mb-2">{settledCount}</span> <small>settled</small></p>
           <p className="text-normal -mt-2 font-semibold">&nbsp;of</p>
-          <p className="flex flex-col items-center justify-center text-sm font-semibold text-gray-600"><span className="text-2xl -mb-2">{totalCount}</span> <small>projects</small></p>
+          <p className="flex flex-col items-center justify-center text-sm font-semibold text-gray-600"><span className="text-2xl -mb-2">{totalCount}</span> <small>{unit}</small></p>
         </div>
         {svgComponent()}
       </CardContent>

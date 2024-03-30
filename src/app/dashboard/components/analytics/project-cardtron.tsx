@@ -1,4 +1,4 @@
-import { Building2 } from "lucide-react"
+import { BookText, Building2 } from "lucide-react"
 
 import ProjectCardtronCard from "./project-cardtron-card"
 import { GET_AnalyticProjectRes } from "@/endpoints/analytic-project"
@@ -12,6 +12,8 @@ export default function DashboardProjectCardtron({ data }: DashboardProjectCardt
   const {
     settled_project_count,
     total_project_count,
+    settled_budget_code_count,
+    total_budget_code_count
   } = data || {}
 
   return (
@@ -24,14 +26,18 @@ export default function DashboardProjectCardtron({ data }: DashboardProjectCardt
         className="lg:row-span-2"
         svgId={"dashboard-plot-project-count-pie"}
         svgComponent={() => (<svg id="dashboard-plot-project-count-pie" width="150" height="150"></svg>)}
-        />
-      {/* <ProjectCardtronCard
-        title="Budget Code Invoices"
-        icon={<Receipt size={20} className="text-gray-500" />}
-        paidOffCount={30}
-        totalCount={45}
+        unit="projects"
+      />
+      <ProjectCardtronCard
+        title="Budget Code Settlement"
+        icon={<BookText size={20} className="text-gray-500" />}
+        settledCount={settled_budget_code_count}
+        totalCount={total_budget_code_count}
         className="lg:row-span-2"
-      /> */}
+        svgId={"dashboard-plot-budget-code-count-pie"}
+        svgComponent={() => (<svg id="dashboard-plot-budget-code-count-pie" width="150" height="150"></svg>)}
+        unit="budget codes"
+      />
     </>
   )
 }
