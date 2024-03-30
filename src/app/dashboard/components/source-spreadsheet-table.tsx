@@ -65,12 +65,12 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
 
         {(isPending || isFetching) ? (
           <div className="flex flex-col items-center justify-center">
-            <div className="text-xl">Loading...</div>
+            <div className="text-sm mt-9">Loading...</div>
           </div>
         ) : (
           !data?.rows?.length && (
             <div className="flex flex-col items-center justify-center">
-              <div className="text-xl">No source available</div>
+              <div className="text-sm mt-9">No source available</div>
             </div>
           )
         )}

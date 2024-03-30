@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import SimpleShimmer from "@/components/ui/simple-shimmer"
 import { formatCurrency } from "@/lib/utils-numbers"
 
 interface InvoiceCardProps {
@@ -8,9 +9,10 @@ interface InvoiceCardProps {
   count: number | undefined
   type?: "total" | "paid" | "unpaid" | ""
   className?: string
+  isLoading?: boolean
 }
 
-export default function InvoiceCardtronCard({ title, icon, amount, count, className, type = "" }: InvoiceCardProps) {
+export default function InvoiceCardtronCard({ title, icon, amount, count, className, isLoading, type = "" }: InvoiceCardProps) {
   const textColorClassName = {
     "total": "",
     "paid": "text-green-600",
@@ -18,7 +20,8 @@ export default function InvoiceCardtronCard({ title, icon, amount, count, classN
     "": ""
   }
   return (
-    <Card className={className}>
+    <Card className={`${className} relative`}>
+      <SimpleShimmer isLoading={isLoading} />
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className={`text-normal font-medium ${textColorClassName[type]}`}>{title}</CardTitle>
         {icon}

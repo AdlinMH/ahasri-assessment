@@ -16,40 +16,48 @@ export default function DashboardAnalytics() {
 
   const {
     data: { data: invoiceData, /* success, msg, */ },
-    // isPending,
-    // isFetching,
+    isPending: invoiceIsPending,
+    isFetching: invoiceIsFetching,
   } = useGetAnalyticInvoiceQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
 
   const {
     data: { data: projectData, /* success, msg, */ },
-    // isPending,
-    // isFetching,
+    isPending: projectIsPending,
+    isFetching: projectIsFetching,
   } = useGetAnalyticProjectQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
+
+  if (projectData === null) {
+    return (
+      <div className="flex flex-col items-center justify-center">
+        <div className="text-normal mt-8">No analytic data available</div>
+      </div>
+    )
+  }
 
   return (
     <div className="grid gap-4 lg:grid-cols-4">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:col-span-3">
-        <DashboardInvoiceCardtron data={invoiceData} />
+        <DashboardInvoiceCardtron data={invoiceData} isLoading={invoiceIsPending || invoiceIsFetching} />
 
         <div className="lg:row-span-3">
-          <DashboardInvoiceStackBarPlot data={invoiceData} />
+          <DashboardInvoiceStackBarPlot data={invoiceData} isLoading={invoiceIsPending || invoiceIsFetching} />
         </div>
 
         <div className="lg:row-span-3 lg:col-span-2">
-          <DashboardInvoicePiePlot data={invoiceData} />
+          <DashboardInvoicePiePlot data={invoiceData} isLoading={invoiceIsPending || invoiceIsFetching} />
         </div>
       </div>
 
       <div className="grid gap-4 lg:grid-rows-4">
-        <DashboardProjectCardtron data={projectData} />
+        <DashboardProjectCardtron data={projectData} isLoading={projectIsPending || projectIsFetching} />
       </div>
 
       <div className="col-span-4">
-        <DashboardProjectBarPlot data={projectData} />
+        <DashboardProjectBarPlot data={projectData} isLoading={projectIsPending || projectIsFetching} />
       </div>
 
       <div className="col-span-4">
-        <DashboardBudgetCodeBarPlot data={projectData} />
+        <DashboardBudgetCodeBarPlot data={projectData} isLoading={projectIsPending || projectIsFetching} />
       </div>
     </div>
   )

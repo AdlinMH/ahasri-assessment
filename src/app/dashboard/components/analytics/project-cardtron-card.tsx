@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import SimpleShimmer from "@/components/ui/simple-shimmer"
 import { TPiePlot } from "@/lib/shared-types"
 import { initPiePlot } from "@/lib/utils"
 import { ReactNode, useEffect, useMemo } from "react"
@@ -12,9 +13,10 @@ interface InvoiceCardProps {
   totalCount: number | undefined
   className?: string
   unit: string
+  isLoading: boolean
 }
 
-export default function ProjectCardtronCard({ title, icon, settledCount, totalCount, className, svgId, svgComponent, unit }: InvoiceCardProps) {
+export default function ProjectCardtronCard({ title, icon, settledCount, totalCount, className, svgId, svgComponent, unit, isLoading }: InvoiceCardProps) {
   const data: TPiePlot[] | undefined = useMemo(() => {
     if (settledCount === undefined || totalCount === undefined) return undefined
     return [
@@ -29,7 +31,8 @@ export default function ProjectCardtronCard({ title, icon, settledCount, totalCo
   }, [data, svgId])
 
   return (
-    <Card className={className}>
+    <Card className={`${className} relative`}>
+      <SimpleShimmer isLoading={isLoading} />
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-normal font-medium">{title}</CardTitle>
         {icon}

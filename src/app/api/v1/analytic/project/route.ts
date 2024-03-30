@@ -3,7 +3,7 @@ import { NextRequest } from "next/server"
 import { Source } from "@/endpoints/sources"
 import { getXlsxSource } from "@/lib/get-xlsx-source"
 import { NextResponseSuccess } from "@/lib/api-custom"
-import { PeriodQueryParams, TBarPlot, TStackBarPlot } from "@/lib/shared-types"
+import { PeriodQueryParams, TBarPlot } from "@/lib/shared-types"
 import { GET_AnalyticProjectRes } from "@/endpoints/analytic-project"
 
 interface ProjectGroupItem {
@@ -69,6 +69,10 @@ export async function GET(request: NextRequest) {
 
   const data = await getXlsxSource({ period: period as PeriodQueryParams, dateFrom, dateTo })
 
+  if (!data?.rows || data?.rows?.length === 0) {
+    return NextResponseSuccess({ data: null })
+  }
+
   const projectGroup = groupByPurchaseOrder(data?.rows || []),
         settled_project_count = projectGroup.filter((f) => f.has_settled === true).length,
         total_project_count = projectGroup.length
@@ -97,6 +101,6 @@ export async function GET(request: NextRequest) {
       total_budget_code_count,
       plot_project_bar,
       plot_budgetcode_bar,
-    }
+    },
   })
 }

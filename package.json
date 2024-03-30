@@ -39,7 +39,8 @@
     "react-spreadsheet": "^0.9.4",
     "read-excel-file": "^5.7.1",
     "tailwind-merge": "^2.2.2",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "tailwindcss-animated": "^1.0.1"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^14.1.4",
