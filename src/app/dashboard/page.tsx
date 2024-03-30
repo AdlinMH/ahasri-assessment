@@ -1,4 +1,4 @@
-import React from "react"
+import React, { Suspense } from "react"
 
 import FilterByPeriod from "./components/filter-by-period"
 import SourceToggleNModal from "./components/source-toggle-n-modal"
@@ -25,7 +25,9 @@ export default function Dashboard() {
       </div>
 
       {/* charts */}
-      <DashboardAnalytics />
+      <Suspense fallback={null}>
+        <DashboardAnalytics />
+      </Suspense>
     </div>
   )
 }
