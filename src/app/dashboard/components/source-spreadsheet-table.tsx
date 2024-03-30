@@ -5,9 +5,9 @@ import Spreadsheet, { CellBase, Matrix } from "react-spreadsheet"
 import { DownloadIcon } from "@radix-ui/react-icons"
 
 import { Button } from "@/components/ui/button"
-import { Source, useGetSourceListQuery } from "@/endpoints/source-list"
+import { Source, useGetSourcesQuery } from "@/endpoints/sources"
 import useCustomQueryParams from "@/hooks/use-custom-query-params"
-import { convertToCapitalCase } from "@/lib/utils"
+import { convertToCapitalCase } from "@/lib/utils-strings"
 
 interface ISourceSpreadsheetData {
   [key: string]: any
@@ -28,7 +28,7 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
     data: { data, /* success, msg, */ },
     isPending,
     isFetching,
-  } = useGetSourceListQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
+  } = useGetSourcesQuery({ period: periodQuery, "date-from": dateFromQuery, "date-to": dateToQuery })
 
   const getSpreadsheetData = useCallback((sourceData: Source[] | undefined) => {
     if (sourceData?.length) {
@@ -65,12 +65,12 @@ export default function DashboardSourceSpreadsheetTable({ hideModal }: { hideMod
 
         {(isPending || isFetching) ? (
           <div className="flex flex-col items-center justify-center">
-            <div className="text-xl">Loading...</div>
+            <div className="text-sm mt-9">Loading...</div>
           </div>
         ) : (
           !data?.rows?.length && (
             <div className="flex flex-col items-center justify-center">
-              <div className="text-xl">No source available</div>
+              <div className="text-sm mt-9">No source available</div>
             </div>
           )
         )}

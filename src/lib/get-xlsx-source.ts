@@ -1,6 +1,6 @@
 import { startOfMonth, endOfMonth, startOfYear, endOfYear, parse } from "date-fns"
 
-import { Source } from "@/endpoints/source-list/_types"
+import { Source } from "@/endpoints/sources/_types"
 
 import { SourceFilterBy } from "./shared-types"
 import { dateFnsFormatStr } from "./shared-constants"
@@ -51,6 +51,8 @@ export async function getXlsxSource(filterBy: SourceFilterBy) {
 
   switch (filterBy.period) {
     case undefined:
+    case "all":
+      break
     case "this-month":
       parsedDateFrom = startOfMonth(new Date())
       parsedDateTo = endOfMonth(new Date())
@@ -67,17 +69,9 @@ export async function getXlsxSource(filterBy: SourceFilterBy) {
       break
   }
 
-  if (parsedDateFrom && parsedDateTo) {
-    const newRows = rows.filter((row) => {
-      // Check if parsedDateFrom and parsedDateTo is not null before using it
-      if (parsedDateFrom !== null && parsedDateTo !== null ) {
-        return row.invoice_date >= parsedDateFrom && row.invoice_date <= parsedDateTo
-      }
-      // Return no filter if one or both parsedDate is null
-      return true
-    })
-    return { rows: newRows, errors }
-  }
+  const newRows = parsedDateFrom && parsedDateTo
+    ? rows.filter((row) => row.invoice_date >= parsedDateFrom! && row.invoice_date <= parsedDateTo!)
+    : rows
 
-  return { rows, errors }
+  return { rows: newRows, errors }
 }

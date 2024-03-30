@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from "react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useMemo } from "react"
+import { useSearchParams } from "next/navigation"
 import { PeriodQueryParams } from "@/lib/shared-types"
 
 export default function useCustomQueryParams() {
@@ -8,7 +8,7 @@ export default function useCustomQueryParams() {
   const periodQuery: PeriodQueryParams | null = useMemo(() => {
     const period = searchParams.get("period")
     if (period === null) return null
-    return (["this-month", "this-year", "custom-date"].includes(period || "") ? period : "") as PeriodQueryParams
+    return (["all", "this-month", "this-year", "custom-date"].includes(period || "") ? period : "") as PeriodQueryParams
   }, [searchParams])
 
   const dateFromQuery = useMemo(() => {

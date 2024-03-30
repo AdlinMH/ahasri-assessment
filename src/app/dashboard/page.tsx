@@ -1,15 +1,14 @@
-import React, { Suspense } from "react"
+import React from "react"
 
-import Overview from "./components/overview"
-
-const FilterByPeriod = React.lazy(() => import("./components/filter-by-period"))
-const SourceToggleNModal = React.lazy(() => import("./components/source-toggle-n-modal"))
+import FilterByPeriod from "./components/filter-by-period"
+import SourceToggleNModal from "./components/source-toggle-n-modal"
+import DashboardAnalytics from "./components/analytics"
 
 export default function Dashboard() {
   return (
     <div className="space-y-4">
+      {/* page header */}
       <div className="flex items-center justify-between space-y-2">
-
         {/* page title */}
         <h2 className="text-3xl font-bold tracking-tight">
           Dashboard
@@ -17,18 +16,16 @@ export default function Dashboard() {
 
         {/* page actions */}
         <div className="flex items-center space-x-4">
-          <Suspense fallback={<div />}>
-            {/* filter */}
-            <FilterByPeriod />
+          {/* filter */}
+          <FilterByPeriod />
 
-            {/* source table toggle and modal */}
-            <SourceToggleNModal />
-          </Suspense>
+          {/* source table toggle and modal */}
+          <SourceToggleNModal />
         </div>
       </div>
 
       {/* charts */}
-      <Overview />
+      <DashboardAnalytics />
     </div>
   )
 }

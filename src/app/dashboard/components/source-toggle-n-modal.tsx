@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useState } from "react"
-import { DownloadIcon, TableIcon } from "@radix-ui/react-icons"
 
 import Modal from "@/components/ui/modal"
 import { Button } from "@/components/ui/button"
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/tooltip"
 
 import DashboardSourceSpreadsheetTable from "./source-spreadsheet-table"
+import { FileSpreadsheet } from "lucide-react"
 
 export default function DashboardSourceToggleNModal() {
   const [showModal, setShowModal] = useState(false)
@@ -22,8 +22,8 @@ export default function DashboardSourceToggleNModal() {
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button onClick={() => setShowModal(true)} variant="secondary" className="!py-1" size="icon">
-              <TableIcon />
+            <Button id="view-source-table" type="button" onClick={() => setShowModal(true)} variant="secondary" className="!py-1" size="icon">
+              <FileSpreadsheet size={16} className="text-gray-600" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>

@@ -6,4 +6,19 @@ export interface SourceFilterBy {
   dateTo?: string | null
 }
 
-export type PeriodQueryParams = "this-month" | "this-year" | "custom-date" | ""
+export type PeriodQueryParams = "all" | "this-month" | "this-year" | "custom-date" | ""
+
+export type TPiePlot = {
+  name: string
+  value: number
+}
+
+export type TBarPlot = {
+  group: string | number
+  [key: string]: string | number
+}
+
+export type TStackBarPlot = {
+  group: string | number
+  [key: string]: string | number
+}

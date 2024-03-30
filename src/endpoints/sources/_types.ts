@@ -3,12 +3,12 @@
 import { PeriodQueryParams } from "@/lib/shared-types"
 
 // Source Req and Res
-export type GET_SourceListReq = {
+export type GET_SourcesReq = {
   period?: PeriodQueryParams | null
   "date-from"?: string | null
   "date-to"?: string | null
 }
-export type GET_SourceListRes = { rows: Source[], errors: any }
+export type GET_SourcesRes = { rows: Source[], errors: any }
 
 
 /* ======================== */
