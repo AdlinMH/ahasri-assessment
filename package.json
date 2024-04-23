@@ -43,6 +43,8 @@
     "tailwindcss-animated": "^1.0.1"
   },
   "devDependencies": {
+    "@commitlint/cli": "^19.2.1",
+    "@commitlint/config-conventional": "^19.1.0",
     "@next/eslint-plugin-next": "^14.1.4",
     "@types/accounting": "^0.4.5",
     "@types/d3": "^7.4.3",
