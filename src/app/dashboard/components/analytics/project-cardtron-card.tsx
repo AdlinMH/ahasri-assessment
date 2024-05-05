@@ -21,7 +21,7 @@ export default function ProjectCardtronCard({ title, icon, settledCount, totalCo
     if (settledCount === undefined || totalCount === undefined) return undefined
     return [
       {name: "Settled", value: settledCount},
-      {name: "Owned", value: (totalCount || 0) - (settledCount || 0)},
+      {name: "Owed", value: (totalCount || 0) - (settledCount || 0)},
     ]
   }, [settledCount, totalCount])
 

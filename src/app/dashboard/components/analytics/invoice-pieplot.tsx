@@ -1,11 +1,9 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
-import d3 from "d3"
+import { useEffect } from "react"
 
 import { GET_AnalyticInvoiceRes } from "@/endpoints/analytic-invoice"
 import { Card, CardContent } from "@/components/ui/card"
-import { TPiePlot } from "@/lib/shared-types"
 import { initPiePlot } from "@/lib/utils"
 import SimpleShimmer from "@/components/ui/simple-shimmer"
 

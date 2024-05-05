@@ -17,10 +17,11 @@ export function cn(...inputs: ClassValue[]) {
 export function getHost (baseURL?: string) {
   let { origin } = window.location
   const trailingBackSlash = /\/$/g.test(origin) ? "" : "/"
-  const baseURL_ = `${origin}${trailingBackSlash}${baseURL}`
+  const baseURL_ = `${origin}${trailingBackSlash}${baseURL || ""}`
   return baseURL_
 }
 
+// Pie Plot
 export const initPiePlot = (svgId: string, rows: TPiePlot[] | undefined, style?: Record<string, string>) => {
   // Step 1
   const svg = d3.select(svgId)
@@ -68,6 +69,7 @@ export const initPiePlot = (svgId: string, rows: TPiePlot[] | undefined, style?:
     .style("font-weight", style?.fontWeight || "600")
 }
 
+// Stack Bar Plot
 export const initStackBarPlot = (svgId: string, divWrapperId: string, data: TStackBarPlot[] | undefined) => {
   // Set the dimensions and margins of the graph
   const margin = { top: 20, right: 30, bottom: 5, left: 80 }
@@ -177,6 +179,7 @@ export const initStackBarPlot = (svgId: string, divWrapperId: string, data: TSta
     .on("mouseleave", mouseleave)
 }
 
+// Bar Plot
 export const initBarPlot = (svgId: string, divWrapperId: string, data: TBarPlot[] | undefined) => {
   // Set the dimensions and margins of the graph
   const margin = { top: 10, right: 30, bottom: 90, left: 50 }
