@@ -6,7 +6,9 @@ import { QueryClientProvider, QueryClient } from "@tanstack/react-query"
 import { ReactQueryStreamedHydration } from "@tanstack/react-query-next-experimental"
 
 export function Providers({ children }: React.PropsWithChildren) {
-  const [client] = React.useState(new QueryClient())
+  // const [client] = React.useState(new QueryClient())
+
+  const client = new QueryClient()
 
   return (
     <QueryClientProvider client={client}>
